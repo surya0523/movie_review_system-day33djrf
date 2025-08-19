@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Movie List{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Movie List</h1>
+
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Search by title or actor name" value="{{ request.GET.search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for movie in movies_data.results %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ movie.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Directed by {{ movie.director }}</h6>
+                <p class="card-text">
+                    <strong>Genre:</strong> {{ movie.genre_name }}<br>
+                    <strong>Actors:</strong> {{ movie.actors }}<br>
+                    <strong>Release Date:</strong> {{ movie.release_date }}
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'review_list' %}?movie={{ movie.id }}" class="btn btn-sm btn-outline-secondary">View Reviews</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="col-12">No movies found.</p>
+    {% endfor %}
+</div>
+
+{% if movies_data.next or movies_data.previous %}
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if movies_data.previous %}
+        <li class="page-item"><a class="page-link" href="{{ movies_data.previous }}">Previous</a></li>
+        {% endif %}
+        {% if movies_data.next %}
+        <li class="page-item"><a class="page-link" href="{{ movies_data.next }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

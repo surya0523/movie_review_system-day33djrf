@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Reviews{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Movie Reviews</h1>
+
+<form method="get" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <input type="text" name="movie" class="form-control" placeholder="Filter by Movie ID" value="{{ request.GET.movie }}">
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="rating" class="form-control" placeholder="Filter by Rating" value="{{ request.GET.rating }}">
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="reviewer" class="form-control" placeholder="Filter by Reviewer ID" value="{{ request.GET.reviewer }}">
+        </div>
+        <div class="col-md-2">
+            <select name="ordering" class="form-select">
+                <option value="">Order By...</option>
+                <option value="rating" {% if request.GET.ordering == 'rating' %}selected{% endif %}>Rating (Asc)</option>
+                <option value="-rating" {% if request.GET.ordering == '-rating' %}selected{% endif %}>Rating (Desc)</option>
+                <option value="created_at" {% if request.GET.ordering == 'created_at' %}selected{% endif %}>Date (Oldest)</option>
+                <option value="-created_at" {% if request.GET.ordering == '-created_at' %}selected{% endif %}>Date (Newest)</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </div>
+</form>
+
+<div class="list-group">
+    {% for review in reviews_data.results %}
+    <div class="list-group-item list-group-item-action flex-column align-items-start">
+        <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ review.movie_title }}</h5>
+            <small class="text-muted">{{ review.created_at|date:"F j, Y" }}</small>
+        </div>
+        <p class="mb-1">{{ review.comment }}</p>
+        <small>Rating: **{{ review.rating }}** / 10 | Reviewer: **{{ review.reviewer_name }}**</small>
+    </div>
+    {% empty %}
+    <p>No reviews found.</p>
+    {% endfor %}
+</div>
+
+{% if reviews_data.next or reviews_data.previous %}
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if reviews_data.previous %}
+        <li class="page-item"><a class="page-link" href="{{ reviews_data.previous }}">Previous</a></li>
+        {% endif %}
+        {% if reviews_data.next %}
+        <li class="page-item"><a class="page-link" href="{{ reviews_data.next }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,158 @@
+[
+  {
+    "model": "review_app.genre",
+    "pk": 1,
+    "fields": {
+      "name": "Action"
+    }
+  },
+  {
+    "model": "review_app.genre",
+    "pk": 2,
+    "fields": {
+      "name": "Science Fiction"
+    }
+  },
+  {
+    "model": "review_app.genre",
+    "pk": 3,
+    "fields": {
+      "name": "Fantasy"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$gQ0dYfL3h7vF$L5j+xZ/j9rBwL/e7f",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "reviewer1",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-08-19T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$gQ0dYfL3h7vF$L5j+xZ/j9rBwL/e7f",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "reviewer2",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-08-19T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "review_app.movie",
+    "pk": 1,
+    "fields": {
+      "title": "Inception",
+      "director": "Christopher Nolan",
+      "actors": "Leonardo DiCaprio, Elliot Page",
+      "genre": 2,
+      "release_date": "2010-07-16"
+    }
+  },
+  {
+    "model": "review_app.movie",
+    "pk": 2,
+    "fields": {
+      "title": "The Dark Knight",
+      "director": "Christopher Nolan",
+      "actors": "Christian Bale, Heath Ledger",
+      "genre": 1,
+      "release_date": "2008-07-18"
+    }
+  },
+  {
+    "model": "review_app.movie",
+    "pk": 3,
+    "fields": {
+      "title": "The Matrix",
+      "director": "The Wachowskis",
+      "actors": "Keanu Reeves, Laurence Fishburne",
+      "genre": 2,
+      "release_date": "1999-03-31"
+    }
+  },
+  {
+    "model": "review_app.movie",
+    "pk": 4,
+    "fields": {
+      "title": "Lord of the Rings",
+      "director": "Peter Jackson",
+      "actors": "Elijah Wood, Ian McKellen",
+      "genre": 3,
+      "release_date": "2001-12-19"
+    }
+  },
+  {
+    "model": "review_app.review",
+    "pk": 1,
+    "fields": {
+      "movie": 1,
+      "reviewer": 1,
+      "rating": "9.5",
+      "comment": "Mind-blowing concept and direction!",
+      "created_at": "2025-08-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "review_app.review",
+    "pk": 2,
+    "fields": {
+      "movie": 2,
+      "reviewer": 2,
+      "rating": "9.8",
+      "comment": "An absolute masterpiece of a film.",
+      "created_at": "2025-08-19T10:05:00Z"
+    }
+  },
+  {
+    "model": "review_app.review",
+    "pk": 3,
+    "fields": {
+      "movie": 1,
+      "reviewer": 2,
+      "rating": "9.0",
+      "comment": "Visually stunning and complex.",
+      "created_at": "2025-08-19T10:10:00Z"
+    }
+  },
+  {
+    "model": "review_app.review",
+    "pk": 4,
+    "fields": {
+      "movie": 3,
+      "reviewer": 1,
+      "rating": "9.2",
+      "comment": "A sci-fi classic that still holds up.",
+      "created_at": "2025-08-19T10:15:00Z"
+    }
+  },
+  {
+    "model": "review_app.review",
+    "pk": 5,
+    "fields": {
+      "movie": 4,
+      "reviewer": 2,
+      "rating": "9.7",
+      "comment": "Epic fantasy adventure with amazing visuals.",
+      "created_at": "2025-08-19T10:20:00Z"
+    }
+  }
+]
